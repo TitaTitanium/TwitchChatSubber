@@ -1,0 +1,1026 @@
+<?xml version="1.0" encoding="utf-8"?>
+<timedtext format="3">
+    <head>
+        <wp id="0" ap="7" ah="0" av="0" />
+        <wp id="1" ap="6" ah="0" av="100" />
+        <ws id="0" ju="2" pd="0" sd="0" />
+        <ws id="1" ju="0" pd="0" sd="0" />
+        <pen id="0"
+             sz="10"
+             fs="4"
+             fc="#000000"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="1"
+             sz="10"
+             fs="4"
+             fc="#FEFEFE"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="2"
+             sz="10"
+             fs="4"
+             fc="#FF69B4"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="3"
+             sz="10"
+             fs="4"
+             fc="#1E90FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="4"
+             sz="10"
+             fs="4"
+             fc="#FF0000"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="5"
+             sz="10"
+             fs="4"
+             fc="#9ACD32"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="6"
+             sz="10"
+             fs="4"
+             fc="#DAA520"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="7"
+             sz="10"
+             fs="4"
+             fc="#847957"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="8"
+             sz="10"
+             fs="4"
+             fc="#FF4500"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="9"
+             sz="10"
+             fs="4"
+             fc="#FF69B4"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="10"
+             sz="10"
+             fs="4"
+             fc="#1E90FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="11"
+             sz="10"
+             fs="4"
+             fc="#1E90FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="12"
+             sz="10"
+             fs="4"
+             fc="#1E90FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+    </head>
+    <body>
+        <p t="16000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> titati1Slide limesDance titati1Slide </s>
+            <s p="1">​</s>
+        </p>
+        <p t="24000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> titati1Slide limesDance titati1Slide </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> Do you hear anything? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="26000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> Do you hear anything? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="40000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> Let me check on my phone </s>
+            <s p="1">​</s>
+        </p>
+        <p t="52000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> yE I hear the music limesDance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="65000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> it&#x27;s Sophie </s>
+            <s p="1">​</s>
+        </p>
+        <p t="99000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> titati1Slide </s>
+            <s p="1">​</s>
+        </p>
+        <p t="103000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> titati1Slide </s>
+            <s p="1">​
+​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> kibby !!! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="109000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> kibby !!! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="114000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Oh hey </s>
+            <s p="1">​</s>
+        </p>
+        <p t="122000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Oh hey </s>
+            <s p="1">​
+​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> titati1Goyas </s>
+            <s p="1">​</s>
+        </p>
+        <p t="124000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> titati1Goyas </s>
+            <s p="1">​</s>
+        </p>
+        <p t="192000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> titati1Slide </s>
+            <s p="1">​</s>
+        </p>
+        <p t="211000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> get hype </s>
+            <s p="1">​</s>
+        </p>
+        <p t="235000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="246000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="248000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> limesDance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="249000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> limesDance </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> your lil fella has become like </s>
+            <s p="1">​</s>
+        </p>
+        <p t="250000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> limesDance </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> your lil fella has become like </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> a bee </s>
+            <s p="1">​</s>
+        </p>
+        <p t="252000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> limesDance </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> your lil fella has become like </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> a bee </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> thats amazing </s>
+            <s p="1">​</s>
+        </p>
+        <p t="256000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> limesDance </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> your lil fella has become like </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> a bee </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> thats amazing </s>
+            <s p="1">​</s>
+        </p>
+        <p t="258000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> your lil fella has become like </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> a bee </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> thats amazing </s>
+            <s p="1">​</s>
+        </p>
+        <p t="259000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> a bee </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> thats amazing </s>
+            <s p="1">​</s>
+        </p>
+        <p t="260000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> thats amazing </s>
+            <s p="1">​</s>
+        </p>
+        <p t="276000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> 🐝 limesYay </s>
+            <s p="1">​</s>
+        </p>
+        <p t="288000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> bees &lt;3 </s>
+            <s p="1">​</s>
+        </p>
+        <p t="294000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> bees &lt;3 </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> buzzbuzz </s>
+            <s p="1">​</s>
+        </p>
+        <p t="295000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> bees &lt;3 </s>
+            <s p="1">​
+​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> buzzbuzz </s>
+            <s p="1">​
+​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="298000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">TitaTitanium:</s>
+            <s p="1"> buzzbuzz </s>
+            <s p="1">​
+​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="304000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="310000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="434000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> !dance </s>
+            <s p="1">​</s>
+        </p>
+        <p t="465000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> h </s>
+            <s p="1">​</s>
+        </p>
+        <p t="502000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> Tita moment ???? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="565000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> TitaTime </s>
+            <s p="1">​</s>
+        </p>
+        <p t="608000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> Hello tall mouse person </s>
+            <s p="1">​</s>
+        </p>
+        <p t="620000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> touse </s>
+            <s p="1">​</s>
+        </p>
+        <p t="625000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> touse </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> Tol </s>
+            <s p="1">​</s>
+        </p>
+        <p t="626000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> touse </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> Tol </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> hello </s>
+            <s p="1">​</s>
+        </p>
+        <p t="630000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> Tol </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> hello </s>
+            <s p="1">​</s>
+        </p>
+        <p t="635000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> hello </s>
+            <s p="1">​</s>
+        </p>
+        <p t="640000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> vroid limesYay </s>
+            <s p="1">​</s>
+        </p>
+        <p t="660000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Hello </s>
+            <s p="1">​</s>
+        </p>
+        <p t="697000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> Throwing PogChamp </s>
+            <s p="1">​</s>
+        </p>
+        <p t="732000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> PimpMasterStallion subscribed at Tier 1. They&#x27;ve subscribed for 3 months, currently on a 3 month streak! Want to get this in before you start getting to far in this. Thank you for letting me throw money at you for 3 months Tita. titati1LOVES </s>
+            <s p="1">​</s>
+        </p>
+        <p t="760000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> I just wanna make you play Bad Rats </s>
+            <s p="1">​</s>
+        </p>
+        <p t="781000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> ooooh </s>
+            <s p="1">​</s>
+        </p>
+        <p t="784000" d="7000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> ooooh </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> you can tweak bernadine if you want </s>
+            <s p="1">​</s>
+        </p>
+        <p t="791000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> you can tweak bernadine if you want </s>
+            <s p="1">​</s>
+        </p>
+        <p t="887000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> oh shit </s>
+            <s p="1">​</s>
+        </p>
+        <p t="893000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> oh shit </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> titati1MATHER </s>
+            <s p="1">​</s>
+        </p>
+        <p t="897000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> titati1MATHER </s>
+            <s p="1">​</s>
+        </p>
+        <p t="899000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> titati1MATHER </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> https://toyhou.se/medacris </s>
+            <s p="1">​</s>
+        </p>
+        <p t="903000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> https://toyhou.se/medacris </s>
+            <s p="1">​</s>
+        </p>
+        <p t="914000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">dani_skanarchist:</s>
+            <s p="1"> titati1MATHER </s>
+            <s p="1">​</s>
+        </p>
+        <p t="929000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> titati1MATHER titati1MATHER titati1MATHER titati1MATHER </s>
+            <s p="1">​</s>
+        </p>
+        <p t="940000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> titati1MATHER titati1MATHER </s>
+            <s p="1">​</s>
+        </p>
+        <p t="970000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Can you make amogus from among us </s>
+            <s p="1">​</s>
+        </p>
+        <p t="976000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Can you make amogus from among us </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> https://toyhou.se/11788073.dr-bernadine-schwartz </s>
+            <s p="1">​</s>
+        </p>
+        <p t="980000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> https://toyhou.se/11788073.dr-bernadine-schwartz </s>
+            <s p="1">​</s>
+        </p>
+        <p t="990000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> It’s cool </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1220000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> jmikeFishpls waiting dance jmikeFishpls </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1242000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Lola says hi </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1246000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Lola says hi </s>
+            <s p="1">​
+​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Kola </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1252000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Kola </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1286000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> that is completely fine titati1LOVES </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1296000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> omg, I&#x27;m hell </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1302000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> omg, I&#x27;m hell </s>
+            <s p="1">​
+​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> AWW omg Fred looks so cuuute </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1304000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> omg, I&#x27;m hell </s>
+            <s p="1">​
+​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> AWW omg Fred looks so cuuute </s>
+            <s p="1">​
+​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus spotted </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1305000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> omg, I&#x27;m hell </s>
+            <s p="1">​
+​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> AWW omg Fred looks so cuuute </s>
+            <s p="1">​
+​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus spotted </s>
+            <s p="1">​
+​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> the cute jchan! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1306000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">CloudbearSapphire:</s>
+            <s p="1"> AWW omg Fred looks so cuuute </s>
+            <s p="1">​
+​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus spotted </s>
+            <s p="1">​
+​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> the cute jchan! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1312000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus spotted </s>
+            <s p="1">​
+​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> the cute jchan! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1314000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">octopasta09:</s>
+            <s p="1"> the cute jchan! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1337000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1339000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> i like the tiefling! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1344000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> i like the tiefling! </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> Me :) </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1346000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> i like the tiefling! </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> Me :) </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> A RAT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1347000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> i like the tiefling! </s>
+            <s p="1">​
+​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> Me :) </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> A RAT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1349000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">PimpMasterStallion:</s>
+            <s p="1"> Me :) </s>
+            <s p="1">​
+​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> A RAT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1354000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> A RAT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1357000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus. </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1363000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus. </s>
+            <s p="1">​
+​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus rat </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1364000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus. </s>
+            <s p="1">​
+​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus rat </s>
+            <s p="1">​
+​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Yay amogus </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1367000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">KapnKunk:</s>
+            <s p="1"> amogus rat </s>
+            <s p="1">​
+​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Yay amogus </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1373000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Yay amogus </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1384000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Rouge105:</s>
+            <s p="1"> bald amogus </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1420000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> oo I caught a stream </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1428000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> oo I caught a stream </s>
+            <s p="1">​
+​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> and yeah Vroid 1.0 is... a headache </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1430000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> and yeah Vroid 1.0 is... a headache </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1456000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus :3 </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1457000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus :3 </s>
+            <s p="1">​
+​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> oh fun </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1465000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Amogus :3 </s>
+            <s p="1">​
+​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> oh fun </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> they have amogus toys at cvs now </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1466000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> oh fun </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> they have amogus toys at cvs now </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1467000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> they have amogus toys at cvs now </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1473000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> they have amogus toys at cvs now </s>
+            <s p="1">​
+​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> I was redoing my Roll Caskett avatar earlier </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1475000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> I was redoing my Roll Caskett avatar earlier </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1481000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> I was redoing my Roll Caskett avatar earlier </s>
+            <s p="1">​
+​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> #RRGGBB </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1483000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> #RRGGBB </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1542000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="11">Uberzolik:</s>
+            <s p="1"> Nooooooooooooooooooooooooooooo </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1559000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> isn&#x27;t there an anthropomorphic amogus-chan now </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1574000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> still haven&#x27;t found the pose feature in 1.0 </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1597000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Oh her </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1599000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Oh her </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> &quot;goyas this is the fifth time this week you&#x27;ve shown us amogus-chan&quot; </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1605000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> Oh her </s>
+            <s p="1">​
+​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> &quot;goyas this is the fifth time this week you&#x27;ve shown us amogus-chan&quot; </s>
+            <s p="1">​
+​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> so are you using VSeeFace for streaming your av? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1607000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Governor_Explosion:</s>
+            <s p="1"> &quot;goyas this is the fifth time this week you&#x27;ve shown us amogus-chan&quot; </s>
+            <s p="1">​
+​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> so are you using VSeeFace for streaming your av? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1609000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> so are you using VSeeFace for streaming your av? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1610000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> so are you using VSeeFace for streaming your av? </s>
+            <s p="1">​
+​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> You mean mimory’s character? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1615000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">Goyas75:</s>
+            <s p="1"> You mean mimory’s character? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1631000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> ahh okay </s>
+            <s p="1">​</s>
+        </p>
+        <p t="1649000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="12">SchalaZeal:</s>
+            <s p="1"> is it free? </s>
+            <s p="1">​</s>
+        </p>
+    </body>
+</timedtext>

@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="utf-8"?>
+<timedtext format="3">
+    <head>
+        <wp id="0" ap="7" ah="0" av="0" />
+        <wp id="1" ap="6" ah="0" av="100" />
+        <ws id="0" ju="2" pd="0" sd="0" />
+        <ws id="1" ju="0" pd="0" sd="0" />
+        <pen id="0"
+             sz="10"
+             fs="4"
+             fc="#000000"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="1"
+             sz="10"
+             fs="4"
+             fc="#FEFEFE"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="2"
+             sz="10"
+             fs="4"
+             fc="#8cc738"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="3"
+             sz="10"
+             fs="4"
+             fc="#0000FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="4"
+             sz="10"
+             fs="4"
+             fc="#1E90FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="5"
+             sz="10"
+             fs="4"
+             fc="#1E90FF"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="6"
+             sz="10"
+             fs="4"
+             fc="#8A2BE2"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="7"
+             sz="10"
+             fs="4"
+             fc="#FF4500"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="8"
+             sz="10"
+             fs="4"
+             fc="#FFC6C6"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="9"
+             sz="10"
+             fs="4"
+             fc="#00FF7F"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+        <pen id="10"
+             sz="10"
+             fs="4"
+             fc="#7DE2A9"
+             fo="254"
+             bc="#000000"
+             bo="200" />
+    </head>
+    <body>
+        <p t="202000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> Hello Tita </s>
+            <s p="1">​</s>
+        </p>
+        <p t="216000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">Jurttu:</s>
+            <s p="1"> sup motherf--I mean hi </s>
+            <s p="1">​</s>
+        </p>
+        <p t="218000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">Jurttu:</s>
+            <s p="1"> sup motherf--I mean hi </s>
+            <s p="1">​
+​</s>
+            <s p="4">Uberzolik:</s>
+            <s p="1"> Ddi you win yet </s>
+            <s p="1">​</s>
+        </p>
+        <p t="218000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">Jurttu:</s>
+            <s p="1"> sup motherf--I mean hi </s>
+            <s p="1">​
+​</s>
+            <s p="4">Uberzolik:</s>
+            <s p="1"> Ddi you win yet </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkdjin </s>
+            <s p="1">​</s>
+        </p>
+        <p t="218000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">Jurttu:</s>
+            <s p="1"> sup motherf--I mean hi </s>
+            <s p="1">​
+​</s>
+            <s p="4">Uberzolik:</s>
+            <s p="1"> Ddi you win yet </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> Could not find target unkdjin </s>
+            <s p="1">​</s>
+        </p>
+        <p t="220000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">Jurttu:</s>
+            <s p="1"> sup motherf--I mean hi </s>
+            <s p="1">​
+​</s>
+            <s p="4">Uberzolik:</s>
+            <s p="1"> Ddi you win yet </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> Could not find target unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi jurttu </s>
+            <s p="1">​</s>
+        </p>
+        <p t="226000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="4">Uberzolik:</s>
+            <s p="1"> Ddi you win yet </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> Could not find target unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi jurttu </s>
+            <s p="1">​</s>
+        </p>
+        <p t="228000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> Could not find target unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi jurttu </s>
+            <s p="1">​</s>
+        </p>
+        <p t="228000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> Could not find target unkdjin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi jurttu </s>
+            <s p="1">​</s>
+        </p>
+        <p t="228000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi jurttu </s>
+            <s p="1">​</s>
+        </p>
+        <p t="228000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi jurttu </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi ubert </s>
+            <s p="1">​</s>
+        </p>
+        <p t="230000" d="8000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> hi ubert </s>
+            <s p="1">​</s>
+        </p>
+        <p t="238000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> is unkojin here? </s>
+            <s p="1">​</s>
+        </p>
+        <p t="250000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkojin </s>
+            <s p="1">​</s>
+        </p>
+        <p t="253000" d="7000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> !duel unkojin </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @sweetmattieg Has Challenged @unkojin To A Duel with a buyin of 0. Type !accept or !decline within 50 seconds </s>
+            <s p="1">​</s>
+        </p>
+        <p t="260000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @sweetmattieg Has Challenged @unkojin To A Duel with a buyin of 0. Type !accept or !decline within 50 seconds </s>
+            <s p="1">​</s>
+        </p>
+        <p t="262000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @sweetmattieg Has Challenged @unkojin To A Duel with a buyin of 0. Type !accept or !decline within 50 seconds </s>
+            <s p="1">​
+​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> wait what </s>
+            <s p="1">​</s>
+        </p>
+        <p t="263000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> wait what </s>
+            <s p="1">​</s>
+        </p>
+        <p t="266000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> wait what </s>
+            <s p="1">​
+​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> !accept </s>
+            <s p="1">​</s>
+        </p>
+        <p t="266000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> wait what </s>
+            <s p="1">​
+​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> !accept </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @unkojin has accepted the duel against @sweetmattieg! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="272000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> !accept </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @unkojin has accepted the duel against @sweetmattieg! </s>
+            <s p="1">​</s>
+        </p>
+        <p t="272000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> !accept </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @unkojin has accepted the duel against @sweetmattieg! </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> hoi </s>
+            <s p="1">​</s>
+        </p>
+        <p t="274000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> !accept </s>
+            <s p="1">​
+​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @unkojin has accepted the duel against @sweetmattieg! </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> hoi </s>
+            <s p="1">​
+​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> CAN WE GET MUCH LOUTER ashplu1Misery </s>
+            <s p="1">​</s>
+        </p>
+        <p t="276000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> @unkojin has accepted the duel against @sweetmattieg! </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> hoi </s>
+            <s p="1">​
+​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> CAN WE GET MUCH LOUTER ashplu1Misery </s>
+            <s p="1">​</s>
+        </p>
+        <p t="276000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> hoi </s>
+            <s p="1">​
+​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> CAN WE GET MUCH LOUTER ashplu1Misery </s>
+            <s p="1">​</s>
+        </p>
+        <p t="277000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> hoi </s>
+            <s p="1">​
+​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> CAN WE GET MUCH LOUTER ashplu1Misery </s>
+            <s p="1">​
+​</s>
+            <s p="9">HikaruKuroneko:</s>
+            <s p="1"> hello tita </s>
+            <s p="1">​</s>
+        </p>
+        <p t="278000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> hoi </s>
+            <s p="1">​
+​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> CAN WE GET MUCH LOUTER ashplu1Misery </s>
+            <s p="1">​
+​</s>
+            <s p="9">HikaruKuroneko:</s>
+            <s p="1"> hello tita </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> KNIGHT FIGHT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="282000" d="2000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> CAN WE GET MUCH LOUTER ashplu1Misery </s>
+            <s p="1">​
+​</s>
+            <s p="9">HikaruKuroneko:</s>
+            <s p="1"> hello tita </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> KNIGHT FIGHT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="284000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="9">HikaruKuroneko:</s>
+            <s p="1"> hello tita </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> KNIGHT FIGHT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="287000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> KNIGHT FIGHT </s>
+            <s p="1">​</s>
+        </p>
+        <p t="293000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="5">TitaTitanium:</s>
+            <s p="1"> Congratulations to @sweetmattieg for winning the duel! +0 </s>
+            <s p="1">​</s>
+        </p>
+        <p t="304000" d="9000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> it was loud on my end :) </s>
+            <s p="1">​</s>
+        </p>
+        <p t="313000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> it was loud on my end :) </s>
+            <s p="1">​
+​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> sounds good otherwise </s>
+            <s p="1">​</s>
+        </p>
+        <p t="314000" d="5000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> sounds good otherwise </s>
+            <s p="1">​</s>
+        </p>
+        <p t="319000" d="4000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="8">MyAnimA:</s>
+            <s p="1"> sounds good otherwise </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> teaowlDorcelessness </s>
+            <s p="1">​</s>
+        </p>
+        <p t="323000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> teaowlDorcelessness </s>
+            <s p="1">​</s>
+        </p>
+        <p t="352000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Rosewater_FM_:</s>
+            <s p="1"> oh god </s>
+            <s p="1">​</s>
+        </p>
+        <p t="353000" d="9000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="10">Rosewater_FM_:</s>
+            <s p="1"> oh god </s>
+            <s p="1">​
+​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> set your locale to japanese </s>
+            <s p="1">​</s>
+        </p>
+        <p t="362000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> set your locale to japanese </s>
+            <s p="1">​</s>
+        </p>
+        <p t="371000" d="10000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="3">Jurttu:</s>
+            <s p="1"> never occurred to me that everything isn&#x27;t necessarily programmed in english </s>
+            <s p="1">​</s>
+        </p>
+        <p t="387000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> nothing has changed for me, other than my CMD paned changing text size </s>
+            <s p="1">​</s>
+        </p>
+        <p t="393000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> nothing has changed for me, other than my CMD paned changing text size </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> static </s>
+            <s p="1">​</s>
+        </p>
+        <p t="393000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> nothing has changed for me, other than my CMD paned changing text size </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> static </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> @Jurttu Right? English built the computer </s>
+            <s p="1">​</s>
+        </p>
+        <p t="394000" d="3000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="6">Unkojin:</s>
+            <s p="1"> nothing has changed for me, other than my CMD paned changing text size </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> static </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> @Jurttu Right? English built the computer </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> yumby </s>
+            <s p="1">​</s>
+        </p>
+        <p t="397000" d="6000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> static </s>
+            <s p="1">​
+​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> @Jurttu Right? English built the computer </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> yumby </s>
+            <s p="1">​</s>
+        </p>
+        <p t="403000" d="0" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="2">IndiRoosterKnight:</s>
+            <s p="1"> @Jurttu Right? English built the computer </s>
+            <s p="1">​
+​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> yumby </s>
+            <s p="1">​</s>
+        </p>
+        <p t="403000" d="1000" wp="1" ws="1">
+            <s p="1">​</s>
+            <s p="7">KapnKunk:</s>
+            <s p="1"> yumby </s>
+            <s p="1">​</s>
+        </p>
+    </body>
+</timedtext>

@@ -6,6 +6,7 @@ import atexit    # to auto-delete tempfiles on close
 import tempfile  # tempfiles for downloaded jsons
 import bisect    # for searching message rows
 import random    # for random colors
+import colorsys  # colormanip for color highlights on moused-over sections
 import threading # important for downloading
 import queue     # for queueing multiple downloads
 import json      # used to parse json files
@@ -28,13 +29,31 @@ from chat_downloader import ChatDownloader      # for downloading from twitch ur
 # Local Imports
 import yttconverter # export conversion process!
 
-# Media search is a work in progress, import if the file is present.
+# MEDIA SEARCH MODULE IMPORT
 try:
     from tsg_mediasearch import initMediaSearch, mediaCheckUsername, mediaSearch
     MEDIA_SEARCH_IMPORTED = True
 except ImportError:
     MEDIA_SEARCH_IMPORTED = False
-'''     
+
+# SCREEN PREVIEW MODULE IMPORT
+try:
+    from tsg_screenpreview import (
+        initScreenPreview, screenRender, screenRefreshFromSettings,
+        screenGetAnchor, screenGetTranscript, screenGetTranscriptSettings,
+        screenLoadTranscriptFile
+    )
+    SCREEN_PREVIEW_IMPORTED = True
+except ModuleNotFoundError:
+    SCREEN_PREVIEW_IMPORTED = False
+    def screenRender(*args, **kwargs): pass
+    def screenRefreshFromSettings(*args, **kwargs): pass
+    def screenGetAnchor(*args, **kwargs): return {"ap": 6, "ah": 0, "av": 100, "ju": 0}
+    def screenGetTranscript(): return None
+    def screenGetTranscriptSettings(): return {"font": "Sans-serif", "size": 100, "opacity": 1.0, "color": "#ffffff"}
+    def screenLoadTranscriptFile(*args, **kwargs): return False
+
+'''
     ================== COMPILING NOTES ==================
 
     please first add to your python environment:
@@ -269,7 +288,6 @@ tempDir = tempfile.gettempdir()
 viewerDefaultColor = "#bbbbbb"   # NOTE: CURRENTLY UNUSED, REPLACED BY TwitchUserColors. Used when a chatter has no color in the json
 viewerSection = -1                 # Index in sectionList of the selected section, or -1 when a plain chatlog is shown
 viewerOutputSection = -1           # hold on to the LAST KNOWN viewerSection for Output mode
-viewerSectionsOfSourceOnly = False # True = hide every message that isn't inside a section
 
 # --------------------------------------------------------------------------
 # ==== Functions Sections ======== #
@@ -277,6 +295,16 @@ viewerSectionsOfSourceOnly = False # True = hide every message that isn't inside
 
 # --------------------------------------------------------------------------
 # ALL GENERAL HELPERS
+# --------------------------------------------------------------------------
+# Helpers: Colors
+
+# Lifts a hex color's lightness while keeping its hue and saturation intact
+def helpBrightenHex(hexColor, boost=0.22):
+    r, g, b = (int(hexColor[i:i+2], 16) / 255.0 for i in (1, 3, 5))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    r, g, b = colorsys.hls_to_rgb(h, min(1.0, l + boost), s)
+    return f"#{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}"
+
 # --------------------------------------------------------------------------
 # Helpers: Keypress input related
 
@@ -324,10 +352,27 @@ def helpSecToString(seconds):
 # --------------------------------------------------------------------------
 # Helpers: Timeline info getters
 
+# Always returns a list of section-shaped dicts: real sections if any exist,
+# otherwise the full selected source as a single fallback entry.
+def getSectionsOrSource():
+    if sections:
+        return sections
+    if 0 < currentJson < len(jsonData):  # > 0 skips -1 and the hidden Spacer at index 0
+        source = jsonData[currentJson]
+        return [{
+            "jsonIndex": currentJson,
+            "start": 0,
+            "end": source["endTime"],
+            "color": source.get("color", "#1f538d"),
+            "darkerColor": source.get("darkerColor", "#112e4d"),
+            "ogIndex": -1,
+        }]
+    return []
+
 # Returns the total time elapsed in the output file.
 def getYTTDuration():
     totalTime = 0
-    for section in sections:
+    for section in getSectionsOrSource():
         totalTime += section["end"] - section["start"]
     return totalTime
 
@@ -335,7 +380,7 @@ def getYTTDuration():
 def getSectionStarts():
     totalTime = 0
     starts = []
-    for section in sections:
+    for section in getSectionsOrSource():
         starts.append(totalTime)
         totalTime += section["end"] - section["start"]
     starts.append(totalTime)
@@ -414,6 +459,9 @@ def importFileDrop(event):
     for droppedFile in dropped_files:
         if droppedFile.lower().endswith(".json"):
             importFileJSON(droppedFile)
+        elif SCREEN_PREVIEW_IMPORTED and droppedFile.lower().endswith((".srt", ".vtt", ".sbv")):
+            if screenLoadTranscriptFile(droppedFile):
+                viewerModeSelect("Screen Preview")
         else:
             messagebox.showerror("Import Failed", f"Please drop a valid Twitch JSON chat log.",)
 
@@ -496,7 +544,7 @@ def importFileJSON(droppedFile=None):
                 json_label = Path(filePath).stem
 
             # Attach this JSON to the chain of chatlog information.
-            jsonData.append({"path":filePath, "name":json_label, "endTime":duration, "button": jsonCard})
+            jsonData.append({"path":filePath, "name":json_label, "endTime":duration, "button": jsonCard, "color": "#1f538d", "darkerColor": "#112e4d"})
             jsonCard.grid(row=len(jsonData) - 1, column=0, padx=5, pady=2, sticky="ew")
             importSortPending()
 
@@ -805,7 +853,7 @@ def importDownloadURL(urlPreset=None):
                             importState["pending"].remove(card) # Remove completed download from pending list
 
                         # Update jsonData list.
-                        jsonData.append({"path": path, "name": name, "endTime": duration, "comments": comments, "button": card})
+                        jsonData.append({"path": path, "name": name, "endTime": duration, "comments": comments, "button": card, "color": "#7a2b2b", "darkerColor": "#471a1a"})
                         
                         # Index of current card
                             # If there is jsonData[0] (spacer) and jsonData[1], 
@@ -930,12 +978,15 @@ def exportYTT():
         if len(jsonData) == 1:
             messagebox.showwarning("Export Error", "No sources or sections.\n\nNothing to export!")
             return
-        elif((currentJson != -1) and not (currentJson >= len(jsonData))):
+        elif 0 < currentJson < len(jsonData):
             ExportOnlySource = messagebox.askokcancel("Export Warning", "No sections created.\n\nExport selected source?")
             name = f" - {(jsonData[currentJson].get("name") or "").replace("\n", " - ").replace("/", "-")}"
             name = re.sub(r'[\\:*?"<>|\r]', "", name).strip(" .")   # ugh tedious getting rid of unsaveable characters
             if ExportOnlySource == False:
                 return
+        else:
+            messagebox.showwarning("Export Error", "No source selected.\n\nNothing to export!")
+            return
     else:
         ExportOnlySource = False
         name = ""
@@ -957,6 +1008,7 @@ def exportYTT():
         font_size = int(fontSize.get() or "10")
         comment_opacity = opacityOptions.get() / 100
         comment_duration = float(durationOptions.get() or "10")
+        comment_height = int(heightOptions.get() or "6")
 
         if font_size <= 0 or comment_duration <= 0:
             raise ValueError
@@ -991,9 +1043,29 @@ def exportYTT():
                 "end": section["end"]
             })
 
+    chat_anchor = screenGetAnchor("chat")
+    transcript_data = screenGetTranscript()
+    transcript_track = None
+    if transcript_data and transcript_data.get("cues"):
+        transcript_track = {
+            "cues": transcript_data["cues"],
+            "anchor": screenGetAnchor("transcript"),
+            "settings": screenGetTranscriptSettings(),
+        }
+
     # Hand the ordered list directly to Berrin's module
     try:
-        yttconverter.generate_ytt(output, output_path, comment_font=comment_font, font_size=font_size, comment_opacity=comment_opacity, comment_duration=comment_duration)
+        yttconverter.generate_ytt(
+            output,
+            output_path,
+            comment_font=comment_font,
+            font_size=font_size,
+            comment_opacity=comment_opacity,
+            comment_duration=comment_duration,
+            comment_height=comment_height,
+            chat_anchor=chat_anchor,
+            transcript_track=transcript_track,
+        )
         messagebox.showinfo("Success", f"YTT file generated successfully!\nSaved to: {output_path}")
     except Exception as error:
         messagebox.showerror("Export Failed", f"An error occurred during conversion:\n{error}")
@@ -1035,6 +1107,7 @@ def jsonSelect(index):
     tracksRedraw()
     viewerRender(scrollTo="playhead")
     print("jsonSelect")
+    sectionCheckEmptyShelf()
 
 
 # --------------------------------------------------------------------------
@@ -1050,11 +1123,6 @@ def jsonSelect(index):
 def viewerGetMessageTime(message):
     # so time in "seconds" is the [0]th item.
     return message[0]
-
-def viewerToggleSectionsOnly():
-    global viewerSectionsOfSourceOnly
-    viewerSectionsOfSourceOnly = bool(viewerSectionsOnlySwitch.get())
-    viewerModeSelect("Source Preview")
 
 #Reads one comment and returns (seconds, name, body, color), or None if it can't be read.
 #Twitch json files use content_offset_seconds / commenter / message.body / message.user_color.
@@ -1136,7 +1204,7 @@ def viewerBuildText(rows):
         head = stamp.ljust(stampWidth) + "  "
         label = (name + ":") if name else ""
         content = (label + " " + body) if label else body
-        is_header = name.startswith("=====")
+        is_header = name.startswith("===")
         if not is_header:
             content = viewerSmallCapsPass(content)
         line = head + content #in case the Small Caps font is used, reformat the preview text accordingly
@@ -1158,7 +1226,7 @@ def viewerBuildText(rows):
 #Sections is a list of (position in sectionList, section dict) for this chatlog.
 #Returns (rows, firstRow). rows is a list of (timestamp, name, name color, body, tag), tag is "out" or "sec<position>".
 #firstRow maps position -> index of that section's first row.
-def viewerBuildSourceRows(messages, sections, selected, sectionsOnlyMode):
+def viewerBuildSourceRows(messages, sections, selected):
     rows = []
     firstRow = {}
     timeList = [] # let's not throw time away
@@ -1180,8 +1248,6 @@ def viewerBuildSourceRows(messages, sections, selected, sectionsOnlyMode):
             if chosenPosition not in firstRow: #don't rewrite firstRow for every single row, just the first one?
                 firstRow[chosenPosition] = len(rows) #remember where this section first shows up, and NEVER do it again?
         else: #Message is outside ALL cuts, label accordingly
-            if sectionsOnlyMode:
-                continue #If in viewer mode 2, stop the entire loop and stop rendering past the section
             tag = "out"
 
         rows.append((helpSecToString(int(time)), name, darkerColor, body, tag))
@@ -1194,7 +1260,7 @@ def viewerBuildOutputRows():
     global outputText, outputRanges, outputStampWidth
     global outputTimes, outputUseCache
 
-    print(f"len of sections is {len(sections)}")
+    print(f"len of sections is {len(getSectionsOrSource())}")
     
     if outputUseCache:
         return # Don't update output cache variables
@@ -1204,21 +1270,26 @@ def viewerBuildOutputRows():
     #outputFirstRows = {}        # Reset dict of each section's first row index
     rows = []                   # Init rows
     
-    for i, section in enumerate(sections):
+    for i, section in enumerate(getSectionsOrSource()):
         messages = viewerLoadMessages(section["jsonIndex"])
         sectionType = "SECTION" if messages else "SPACER"
 
-        # Add visual indicator of sections moved around
-        ogIndex = (section.get("ogIndex", -1) + 1)
-        shiftedIndication = ""
-        if (i) != ogIndex:
-            shiftedIndication = f"({ogIndex + 1})"
-
-        # Add section 
+        # Header stuff
         header_t = starts[i]
-        header_name = f"====== {sectionType} {i + 1}{shiftedIndication}"
         header_color = "#FFFFFF"
-        header_body = f"START ======"
+
+        if sections:
+            # visual indicator of sections moved around
+            ogIndex = (section.get("ogIndex", -1) + 1)
+            shiftedIndication = ""
+            if (i) != ogIndex:
+                shiftedIndication = f"({ogIndex + 1})"
+
+            header_name = f"====== {sectionType} {i + 1}{shiftedIndication}"
+            header_body = f"START ======"
+        else:
+            header_name = "=== FULL SOURCE"
+            header_body = "(NO SECTIONS) ==="
         
         #outputCache.append((header_t, header_name, header_color, header_body))
         outputTimes.append(float(header_t))
@@ -1272,6 +1343,20 @@ def viewerRender(scrollTo="top", isEmpty=False):
 
     # == GLOBALS ==
     global viewerSection, viewerOutputSection, viewerTimes, outputPlayheadValue
+
+    # == IF SCREEN MODE ==
+    if viewerModeButtons.get() == "Screen Preview":
+        if scrollTo == "section":
+            if 0 > viewerSection:
+                viewerSection = viewerOutputSection
+            if 0 <= viewerSection < len(sections):
+                targetTime = getSectionStarts()[viewerSection]
+                timelinesOutputSlider.set(targetTime)
+                outputPlayheadValue = targetTime
+                tracksRefreshPlayheads()
+        screenRender(outputPlayheadValue)
+        return
+
     isOutput = (viewerModeButtons.get() == "Output Preview")
     if not isOutput and isEmpty:
         print("LMAO ITS EMPTY")
@@ -1282,11 +1367,11 @@ def viewerRender(scrollTo="top", isEmpty=False):
 
     # == IF OUTPUT MODE ==
     if isOutput:
-        if not sections:    # Prevent viewer from printing "No sections in output timeline" by just switching modes
+        if not getSectionsOrSource():    # Prevent viewer from printing "No sections in output timeline" by just switching modes
             viewer.configure(state="normal")
             viewer.delete("1.0", "end")
             if len(jsonData) > 1:
-                viewer.insert("1.0", "No sections in output timeline.")
+                viewer.insert("1.0", "No source selected.")
 
                 # Something here? Your job is done, cat.
                 if viewerPlaceholder:
@@ -1304,7 +1389,7 @@ def viewerRender(scrollTo="top", isEmpty=False):
         stampWidth = outputStampWidth
         firstRows = outputFirstRows
         viewerTimes = outputTimes
-        renderSections = list(enumerate(sections))
+        renderSections = list(enumerate(getSectionsOrSource()))
 
     # == IF SOURCE MODE ==
     else:  # Any other viewer mode.
@@ -1322,11 +1407,11 @@ def viewerRender(scrollTo="top", isEmpty=False):
                 renderSections.append((sectionListIndex, section))
         
         # == BUILD ROWS == From current source
-        rows, firstRows, viewerTimes = viewerBuildSourceRows(viewerLoadMessages(currentJson), renderSections, viewerSection, viewerSectionsOfSourceOnly)
+        rows, firstRows, viewerTimes = viewerBuildSourceRows(viewerLoadMessages(currentJson), renderSections, viewerSection)
         
         # Account for no rows. Applies only to non-output modes.
         if not rows:
-            rows = [("", "", "#bbbbbb", "No sections in this chatlog yet." if viewerSectionsOfSourceOnly else "This chatlog has no messages.", "out")]
+            rows = [("", "", "#bbbbbb", "This chatlog has no messages.", "out")]
 
         # == BUILD TEXT == From current rows
         text, ranges, stampWidth = viewerBuildText(rows)
@@ -1394,11 +1479,36 @@ def viewerRender(scrollTo="top", isEmpty=False):
             viewerScroll(viewerTimes[firstRows[viewerSection]])
 
 # Scrolls viewer to a given time position
-def viewerScroll(timelineSeconds):
-    # Find the closest message index
-    target_index = bisect.bisect_left(viewerTimes, timelineSeconds)
+def viewerScroll(timelineSeconds, rowIndex=None):
+    if rowIndex is not None and viewerTimes:
+        target_index = max(0, min(len(viewerTimes) - 1, rowIndex))  # Jump straight to the clicked row
+    else:
+        # Find the closest message index
+        #target_index = bisect.bisect_left(viewerTimes, timelineSeconds)
 
-    #print(viewerMessageTimes)
+        # truncated version of timelineSeconds without decimal value
+            # that chopped decimal is gonna be used for precision scrolling
+        intSeconds = int(timelineSeconds)
+
+            # The index of first message of a particular second
+        secStart = bisect.bisect_left(viewerTimes, intSeconds)
+
+            # The index of first message, if any, one second (or after) later
+        secEnd = bisect.bisect_left(viewerTimes, intSeconds + 1)
+
+        # If a ton of messages across 2 seconds,
+        if secEnd > secStart:
+            # secFrac is decimal part of timelineSeconds
+            secFrac = max(0.0, timelineSeconds - intSeconds)
+
+            # (secEnd - secStart) gives how many messages shared by this second
+                # secFrac * (secEnd - secStart) gives # of messages into burst
+                    # secStart + etc etc sets the "# messages into burst" at appropriate index
+                        # min(secEnd - 1 etc etc covers floating point rounding errors
+            # and that gives a more precise viewer message index
+            target_index = min(secEnd - 1, secStart + int(secFrac * (secEnd - secStart)))
+        else:
+            target_index = secStart
 
     # Remove highlight from last highlighted message.
     viewer.tag_remove("active_highlight", "1.0", "end")
@@ -1436,7 +1546,7 @@ def viewerScroll(timelineSeconds):
 # the app window is being resized.
 # Called by viewer.bind("<Configure>")
 def viewerScrollOnResize(event=None):
-    if not viewerTimes:
+    if viewerModeButtons.get() == "Screen Preview" or not viewerTimes:
         return
 
     if viewerModeButtons.get() == "Output Preview": # When the window is being resized
@@ -1462,6 +1572,8 @@ def viewerScrollOnTimestampClick(event):
     # Removes existing click-drag selected text
     viewer.tag_remove("sel", "1.0", "end")
 
+    clickedRow = int(tagRange[0].split(".")[0]) - 1  # Exact 0-based row matching viewerTimes
+
     # Grab tagged timestamp text
     # Strip surrounding whitespace
     # Convert to hours, minutes, seconds
@@ -1479,17 +1591,23 @@ def viewerScrollOnTimestampClick(event):
         timelinesChatlogSlider.set(percent)
         tracksChatlogDragged()
 
+    if viewerTimes:
+        viewerScroll(timestamp, rowIndex=clickedRow)  # Re-apply exact row scroll after slider drag
+
     # Tells TKinter to not let clicks create click-and-drag
     return "break"
 
 # For choosing chat viewer modes
 def viewerModeSelect(mode):
-    global viewerSectionsOfSourceOnly, viewerTimes
 
     # Preview uninterrupted original chatlog
     if mode == "Source Preview":
         if viewerModeButtons.get() != "Source Preview":
             viewerModeButtons.set("Source Preview")
+        if screenFrame:
+            screenFrame.grid_remove()
+        viewer.grid()
+        viewerScrollbar.grid()
         viewerModeButtons.configure(selected_color="#1f538d")
         viewerRender(scrollTo="playhead")
         tracksEmphasizeMode(isOutput=False)
@@ -1499,9 +1617,24 @@ def viewerModeSelect(mode):
         if viewerModeButtons.get() != "Output Preview":
             viewerModeButtons.set("Output Preview")
         print(outputJumppoint)
+        if screenFrame:
+            screenFrame.grid_remove()
+        viewer.grid()
+        viewerScrollbar.grid()
         viewerModeButtons.configure(selected_color="#2b7a3d")
         viewerRender(scrollTo=outputJumppoint)
         tracksEmphasizeMode(isOutput=True)
+
+    # Visual screen preview
+    elif mode == "Screen Preview" and SCREEN_PREVIEW_IMPORTED:
+        if viewerModeButtons.get() != "Screen Preview":
+            viewerModeButtons.set("Screen Preview")
+        viewer.grid_remove()
+        viewerScrollbar.grid_remove()
+        screenFrame.grid(row=1, column=0, columnspan=2, padx=5, pady=(0, 5), sticky="nsew")
+        viewerModeButtons.configure(selected_color="#6a3d8a")
+        tracksEmphasizeMode(isOutput=True)
+        viewerRender(scrollTo=outputJumppoint)
     
 # Render the current chat row into "small caps" format
 # using funny unicode characters
@@ -1570,6 +1703,9 @@ def viewerUpdateFont(font):
             viewerTimes = outputTimes # Assign output times list to viewerTimes
         
         viewerRender(scrollTo="playhead")
+    
+    # Always refresh Screen Preview when Font changes, regardless of Preview Font switch
+    screenRefreshFromSettings()
 
 # Every time you touch the "PREVIEW FONTS" toggle
 # it needs to initiate a few things
@@ -1599,8 +1735,27 @@ def viewerFontReset():
         viewerUpdateFont(fontOption.get())
 
 # --------------------------------------------------------------------------
+# SCREEN PREVIEW
+# --------------------------------------------------------------------------
+
+def screenReadSettings():
+    return {
+        "font": fontOption.get(),
+        "size": fontSize.get(),
+        "opacity": opacityOptions.get(),
+        "duration": durationOptions.get(),
+        "height": heightOptions.get(),
+    }
+
+# --------------------------------------------------------------------------
 # SECTIONS
 # --------------------------------------------------------------------------
+
+def sectionCheckEmptyShelf():
+    if not sections and 0 < currentJson < len(jsonData):
+        sectionEmptyLabel.place(relx=0.5, rely=0.55, anchor="center")
+    else:
+        sectionEmptyLabel.place_forget()
 
 def sectionIsSpacer():
     if currentJson > -1 and jsonData[currentJson].get("path") == None:
@@ -1610,6 +1765,8 @@ def sectionHighlight():
     for i, section in enumerate(sections):
         if i == currentSection:
             section["button"].configure(border_width=3, border_color="#B2FFB8")
+        elif currentSection == -1 and currentJson > 0 and section["jsonIndex"] == currentJson:
+            section["button"].configure(border_width=3, border_color="#ff8181")
         else:
             section["button"].configure(border_width=0)
 
@@ -1650,6 +1807,85 @@ def sectionValidEnds(start, end, maxEnd):
 
     # Leave end unchanged if valid.
     return end 
+
+def tracksSetHighlight(target, index):
+    timelines.delete("section_highlight")
+    if target not in ("source", "output") or not (0 <= index < len(sections)):
+        return
+
+    section = sections[index]
+    timelineLength = timelineMaxx - timelineMinx
+
+    if target == "output":
+        duration = getYTTDuration()
+        if duration <= 0:
+            return
+        starts = getSectionStarts()
+        xS = ((starts[index] / duration) * timelineLength) + timelineMinx + 1
+        xE = ((starts[index + 1] / duration) * timelineLength) + timelineMinx - 1
+        y = yttLine
+    else:
+        if not (0 <= currentJson < len(jsonData)):
+            return
+        jsonLength = jsonData[currentJson]["endTime"]
+        if jsonLength <= 0:
+            return
+        xS = (section["start"] / jsonLength * timelineLength) + timelineMinx + 1
+        xE = (section["end"] / jsonLength * timelineLength) + timelineMinx - 1
+        y = jsonLine
+
+    timelines.create_rectangle(
+        xS, y - timelineMark, xE, y + timelineMark,
+        fill="",
+        outline=helpBrightenHex(section["color"]),
+        width=2,
+        tags="section_highlight"
+    )
+    timelines.tag_raise(rangeMinMarker)
+    timelines.tag_raise(rangeMaxMarker)
+    timelines.tag_raise(chatlogPlayheadLine)
+    timelines.tag_raise(outputPlayheadLine)
+
+# Returns the section index under (x, y) on a timeline bar, or -1 if none
+def tracksGetSection(target, x, y):
+    trackWidth = timelineMaxx - timelineMinx
+    if not sections or trackWidth <= 0 or not (timelineMinx <= x <= timelineMaxx):
+        return -1
+
+    lineY = yttLine if target == "output" else jsonLine
+    if abs(y - lineY) > timelineMark + 3:
+        return -1
+
+    percent = (x - timelineMinx) / trackWidth
+
+    if target == "output":
+        duration = getYTTDuration()
+        if duration <= 0:
+            return -1
+        clickTime = percent * duration
+        starts = getSectionStarts()
+        idx = bisect.bisect_right(starts, clickTime) - 1
+        return max(0, min(len(sections) - 1, idx))
+
+    if target == "source":
+        if not (0 <= currentJson < len(jsonData)):
+            return -1
+        jsonLength = jsonData[currentJson]["endTime"]
+        if jsonLength <= 0:
+            return -1
+        clickTime = percent * jsonLength
+        matches = [
+            i for i, sec in enumerate(sections)
+            if sec["jsonIndex"] == currentJson and sec["start"] <= clickTime <= sec["end"]
+        ]
+        if not matches:
+            return -1
+        # If overlapping sections share this spot, cycle to the next one on repeat clicks
+        if currentSection in matches:
+            return matches[(matches.index(currentSection) + 1) % len(matches)]
+        return matches[0]
+
+    return -1
 
 def sectionCreate(isEmpty=False):
     global currentJson
@@ -1723,10 +1959,12 @@ def sectionCreate(isEmpty=False):
     # Makes it so that we jump to wherever the playhead is instead of just the section start
     # Occurred to me as it seemed annoying that I would move the right range playhead, create, and it forces the viewer back to the beginning of the section
     # TODO: Possible edge case to consider: Changing entry boxes does not update rangePlayheadValue. Could cause issues.
-    if viewerModeButtons.get() != "Output Preview":
+    if viewerModeButtons.get() == "Source Preview":
         viewerScroll(rangePlayheadValue)
 
-def sectionSelect(index, isEmpty=False):
+    sectionCheckEmptyShelf()
+
+def sectionSelect(index, isEmpty=False, jumpToSection=True):
     global currentSection, currentJson, viewerSection
     global outputUseCache, outputJumppoint
 
@@ -1739,7 +1977,6 @@ def sectionSelect(index, isEmpty=False):
     if -1 < index < len(sections):
         if not isEmpty: #don't auto-select spacers
             currentSection = index
-            sectionHighlight()
         viewerSection = index #update viewerSection even if a spacer
     else: # invalid section
         sectionHighlight()
@@ -1755,11 +1992,13 @@ def sectionSelect(index, isEmpty=False):
     jsonIndex = sections[index]["jsonIndex"]
     if(currentJson != jsonIndex) and not isEmpty: #don't auto-select spacers
         rangeManagement(jsonIndex)
-        #(f"currentJson: {currentJson}")
-        #print(f"jsonIndex: {jsonIndex}")
         currentJson = jsonIndex
         jsonHighlight()
         rangeSourceTitle.configure(text="Current Source: " + jsonData[currentJson]["name"])
+
+
+    if not isEmpty:
+        sectionHighlight()
 
     # added this block for handling update buttons
     #if not isEmpty:
@@ -1779,9 +2018,12 @@ def sectionSelect(index, isEmpty=False):
     # == UPDATE TIMELINE, WHICH UPDATES VIEWER ==
     tracksRedraw()
     outputUseCache = False
-    outputJumppoint = "section" # next switch to output will emphasize "section"
-    #viewerBuildOutput()
-    viewerRender(scrollTo="section", isEmpty=isEmpty) #scrolls to section even if a spacer
+
+    if jumpToSection:
+        outputJumppoint = "section" # next switch to output will emphasize "section"
+        viewerRender(scrollTo="section", isEmpty=isEmpty) #scrolls to section even if a spacer
+    else:
+        viewerRender(scrollTo="playhead", isEmpty=isEmpty)
 
 def sectionSwap(index1, index2):
     global sections, outputUseCache, viewerSection, currentSection
@@ -1819,6 +2061,7 @@ def sectionDelete(index):
         currentSection = -1
         viewerSection = -1
         sectionHighlight()
+        sectionCheckEmptyShelf()
         tracksRedraw()
         viewerRender(scrollTo="top")
     else:
@@ -1891,7 +2134,7 @@ def sectionUpdate(isSpacer=False):
     # Makes it so that we jump to wherever the playhead is instead of just the section start
     # Occurred to me as it seemed annoying that I would move the right range playhead, update, and it forces the viewer back to the beginning of the section
     # TODO: Possible edge case to consider: Changing entry boxes does not update rangePlayheadValue. Could cause issues.
-    if viewerModeButtons.get() != "Output Preview":
+    if viewerModeButtons.get() == "Source Preview":
         viewerScroll(rangePlayheadValue)
 
 # --------------------------------------------------------------------------
@@ -2027,7 +2270,7 @@ def rangeSliderDragged(sliderValue, side):
     global chatlogPlayheadValue, rangePlayheadValue
 
     # If in output, activate last used chatlog mode
-    if viewerModeButtons.get() == "Output Preview":
+    if viewerModeButtons.get() != "Source Preview":
         viewerModeButtons.set("Source Preview")
         viewerModeSelect("Source Preview")
 
@@ -2172,7 +2415,6 @@ def tracksRefreshPlayheads():
 
 # Function for updating the position of the slider handle line.
 def tracksUpdatePlayhead(slider, tracking_line, base_y, tracking_value, seconds_value):
-    #global chatlogPlayheadValue, outputPlayheadValue
 
     # Calculate percentage of timeline width.
     sliderRange = slider.cget("to") - slider.cget("from_")
@@ -2185,17 +2427,12 @@ def tracksUpdatePlayhead(slider, tracking_line, base_y, tracking_value, seconds_
     sliderPercent = (slider.get() - slider.cget("from_")) / sliderRange
     trackWidth = timelineMaxx - timelineMinx
     new_x = timelineMinx + (sliderPercent * trackWidth) + 1
-    timelineSeconds = int(seconds_value * sliderPercent)
+    timelineSeconds = round(seconds_value * sliderPercent, 3) #changing timeline seconds to floats for more precise viewer scrolls
 
     # Move tracking line and value around timeline
     timelines.coords(tracking_line, new_x, base_y - 25, new_x, base_y + 15)
     timelines.coords(tracking_value, new_x, base_y - 35)
-    timelines.itemconfig(tracking_value, text=str(helpSecToString(timelineSeconds)))
-
-    #if slider is chatlogSlider:
-    #    chatlogPlayheadValue = timelineSeconds
-    #elif slider is outputSlider:
-    #    outputPlayheadValue = timelineSeconds
+    timelines.itemconfig(tracking_value, text=str(helpSecToString(int(timelineSeconds))))
 
     # Make sure the line is on top.
     timelines.tag_raise(tracking_line)
@@ -2209,8 +2446,8 @@ def tracksChatlogDragged():
     endTime = jsonData[currentJson].get('endTime', 0) if currentJson != -1 else 0
     chatlogPlayheadValue = tracksUpdatePlayhead(timelinesChatlogSlider, chatlogPlayheadLine, jsonLine, chatlogPlayheadText, endTime)
 
-    # Return to last used non-output chatlog viewer.
-    if viewerModeButtons.get() == "Output Preview":
+    # Return to chatlog viewer.
+    if viewerModeButtons.get() != "Source Preview":
         viewerModeButtons.set("Source Preview")
         viewerModeSelect("Source Preview")
 
@@ -2226,50 +2463,117 @@ def tracksOutputDragged():
     outputPlayheadValue = tracksUpdatePlayhead(timelinesOutputSlider, outputPlayheadLine, yttLine, outputPlayheadText, getYTTDuration())
     outputJumppoint = "playhead" # switching modes will emphasize playhead
     
-    if viewerModeButtons.get() != "Output Preview":
+    if viewerModeButtons.get() not in ("Output Preview", "Screen Preview"):
         viewerModeButtons.set("Output Preview")
         viewerModeSelect("Output Preview")
 
+    # Update the 16:9 stage in Screen Preview; otherwise scroll the text viewer.
+    if viewerModeButtons.get() == "Screen Preview":
+        screenRender(outputPlayheadValue)
+
     # If ANY messages exist IN THE VIEWER, 
     # scroll to playhead value. Should match output slider at this point.
-    if viewerTimes:
+    elif viewerTimes:
         viewerScroll(outputPlayheadValue)
 
+# Paints blended fill colors over any overlapping regions on the source timeline
+def tracksBlendOverlaps():
+    if currentJson == -1:
+        return
+
+    jsonLength = jsonData[currentJson]["endTime"]
+    timelineLength = timelineMaxx - timelineMinx
+    blocks = []
+
+    for section in sections:
+        if section["jsonIndex"] == currentJson:
+            xS = (section["start"] / jsonLength * timelineLength) + timelineMinx + 1
+            xE = (section["end"] / jsonLength * timelineLength) + timelineMinx - 1
+            blocks.append((xS, xE, section["darkerColor"], section["color"]))
+
+    # Nothing can overlap with fewer than 2 sections
+    if len(blocks) < 2:
+        return
+
+    # Only paint over slices where 2 or more sections overlap
+    edges = sorted({x for xS, xE, _, _ in blocks for x in (xS, xE)})
+    hasOverlap = False
+    for x1, x2 in zip(edges, edges[1:]):
+        mid = (x1 + x2) / 2
+        activeColors = [fill for xS, xE, fill, _ in blocks if xS <= mid <= xE]
+        if len(activeColors) >= 2:
+            hasOverlap = True
+            r = sum(int(c[1:3], 16) for c in activeColors) // len(activeColors)
+            g = sum(int(c[3:5], 16) for c in activeColors) // len(activeColors)
+            b = sum(int(c[5:7], 16) for c in activeColors) // len(activeColors)
+            timelines.create_rectangle(x1, jsonLine - timelineMark, x2, jsonLine + timelineMark, fill=f"#{r:02x}{g:02x}{b:02x}", outline="", tags="sections")
+
+    # Re-draw borders on top of the blended patches so section edges stay visible
+    if hasOverlap:
+        for xS, xE, _, outline in blocks:
+            timelines.create_rectangle(xS, jsonLine - timelineMark, xE, jsonLine + timelineMark, fill="", outline=outline, tags="sections")
+
 def tracksRedraw():
-    global viewerTimes, outputTimes, outputUseCache
+    global viewerTimes, outputTimes, outputUseCache, outputPlayheadValue
     outputUseCache = False
     timelines.delete("sections")
 
+    outputSections = getSectionsOrSource()
     duration = getYTTDuration()
     starts = getSectionStarts()
     timelineLength = timelineMaxx - timelineMinx
+    showSourceNums = len(jsonData) > 2  # Track whether to number sources by parent. >2 because index 0 is the hidden spacer source
 
-    # Rebuild output cache whenever sections change
-    #viewerBuildOutput()
-
-    if(duration > 0):
-        #print(f"AAAGHHGH {duration}")
-        timelinesOutputSlider.configure(to=duration)
-        timelinesOutputSlider.set(outputPlayheadValue)
+    def drawSourceNum(xS, xE, y, sourceIndex):
+        if showSourceNums and sourceIndex > 0 and (xE - xS) >= 12:
+            timelines.create_text(
+                (xS + xE) / 2, y,
+                text=str(sourceIndex),
+                fill="white",
+                font=("Roboto", 9, "bold"),
+                tags=("sections", "section_labels")
+            )
     
-    i = 0
+    # Top track (Current Source)
     for section in sections:
         if section["jsonIndex"] == currentJson:
             jsonLength = jsonData[currentJson]["endTime"]
-            jsonxS = (section["start"]/jsonLength * timelineLength) + timelineMinx + 1
-            jsonxE = (section["end"]/jsonLength * timelineLength) + timelineMinx - 1
-            timelines.create_line(jsonxS, jsonLine + timelineMark, jsonxS, jsonLine - timelineMark, fill=section["color"], tags="sections")
-            timelines.create_line(jsonxE, jsonLine + timelineMark, jsonxE, jsonLine - timelineMark, fill=section["color"], tags="sections")
-            timelines.create_line(jsonxS, jsonLine - timelineMark, jsonxE, jsonLine - timelineMark, fill=section["color"], tags="sections")
+            if jsonLength > 0:
+                jsonxS = (section["start"] / jsonLength * timelineLength) + timelineMinx + 1
+                jsonxE = (section["end"] / jsonLength * timelineLength) + timelineMinx - 1
+                timelines.create_rectangle(
+                    jsonxS, jsonLine - timelineMark, jsonxE, jsonLine + timelineMark,
+                    fill=section["darkerColor"], outline=section["color"], tags="sections"
+                )
 
-        yttxS = ((starts[i]/duration) * timelineLength) + timelineMinx + 1
-        yttxE = (((starts[i+1])/duration) * timelineLength) + timelineMinx - 1
-        timelines.create_line(yttxS, yttLine + timelineMark, yttxS, yttLine - timelineMark, fill=section["color"], tags="sections")
-        timelines.create_line(yttxE, yttLine + timelineMark, yttxE, yttLine - timelineMark, fill=section["color"], tags="sections")
-        timelines.create_line(yttxS, yttLine - timelineMark, yttxE, yttLine - timelineMark, fill=section["color"], tags="sections")
-        i += 1
+    # Bottom track (Output): sections, or a dashed source-colored fallback
+    if duration > 0:
+        # Clamp playhead value to prevent out of bounds
+        outputPlayheadValue = min(outputPlayheadValue, duration)
+        timelinesOutputSlider.configure(to=duration)
+        timelinesOutputSlider.set(outputPlayheadValue)
+
+        dashStyle = (4, 3) if not sections else ()
+        for i, section in enumerate(outputSections):
+            yttxS = ((starts[i] / duration) * timelineLength) + timelineMinx + 1
+            yttxE = ((starts[i + 1] / duration) * timelineLength) + timelineMinx - 1
+            timelines.create_rectangle(
+                yttxS, yttLine - timelineMark, yttxE, yttLine + timelineMark,
+                fill=section["darkerColor"], outline=section["color"],
+                dash=dashStyle, tags="sections"
+            )
+            drawSourceNum(yttxS, yttxE, yttLine, section["jsonIndex"])
+    else:
+        outputPlayheadValue = 0
+        timelinesOutputSlider.set(0)
+
+    # Paint "transparent" blend on overlappping sections
+    tracksBlendOverlaps()
 
     # Keep the slider tracking lines on top!
+    # Also keep the range markers on top
+    timelines.tag_raise(rangeMinMarker)
+    timelines.tag_raise(rangeMaxMarker)
     timelines.tag_raise(chatlogPlayheadLine)
     timelines.tag_raise(outputPlayheadLine)
 
@@ -2277,7 +2581,137 @@ def tracksRedraw():
 
     # Update displayed time in the Section Editor. 
         # Maybe this call flow should be moved somewhere else, alas.
-    sectionTotalTime.configure(text=f"Total Time: {helpSecToString(getYTTDuration())}")
+    sectionTotalTime.configure(text=f"Total Time: {helpSecToString(duration)}")
+
+
+# Tests (x,y) position to determine what is being clicked on timelines
+    # returns "left", "right" for range handle markers, 
+            # "source", "output" for timeline bases
+def tracksClickedTarget(x, y):
+    # Check red range markers first (5px grab cushion around the triangles)
+    nearby = timelines.find_overlapping(x - 5, y - 5, x + 5, y + 5)
+
+    # If both triangles hit "nearby", split the difference
+    # and pick the closer one
+    if rangeMinMarker in nearby and rangeMaxMarker in nearby:
+        midpoint = (timelines.bbox(rangeMinMarker)[2] + timelines.bbox(rangeMaxMarker)[0]) / 2
+        return "left" if x <= midpoint else "right"
+    if rangeMinMarker in nearby:
+        return "left"
+    if rangeMaxMarker in nearby:
+        return "right"
+
+    # Otherwise check the two main timeline tracks
+    if timelineMinx - 15 <= x <= timelineMaxx + 15:
+        if abs(y - jsonLine) <= 35:
+            return "source"
+        if abs(y - yttLine) <= 35:
+            return "output"
+    return None
+
+# Converts canvas x-coordinate into timeline position
+    # then moves appropriate slider/marker to match
+def tracksClickScrub(target, x):
+    trackWidth = timelineMaxx - timelineMinx
+    if not target or trackWidth <= 0:
+        return
+
+    # Get % of timeline bounds, min/max clamps for clicking past ends
+    percent = max(0.0, min(1.0, (x - timelineMinx) / trackWidth))
+
+    # Case 1, markers
+    if target in ("left", "right"):
+        leftVal, rightVal = rangeSlider.get()
+        newVal = percent * rangeSlider.cget("to")
+
+        # Prevent range handles from crossing each other
+        if target == "left":
+            newVal = min(newVal, rightVal)
+            rangeSlider.set((newVal, rightVal))
+        else:
+            newVal = max(newVal, leftVal)
+            rangeSlider.set((leftVal, newVal))
+
+        # Update targeted side
+        rangeSliderDragged(newVal, target)
+        return
+
+    # Case 2, source or output timelines
+    if target == "output":
+        slider = timelinesOutputSlider
+        sliderDragged = tracksOutputDragged
+    else:
+        slider = timelinesChatlogSlider
+        sliderDragged = tracksChatlogDragged
+
+    # Move the appropriate slider values
+    startVal, endVal = slider.cget("from_"), slider.cget("to")
+    slider.set(startVal + percent * (endVal - startVal))
+
+    # Move the appropriate slider elements
+    sliderDragged()
+
+# Attaches timeline mouse actions to tracksScrubTo functions
+def tracksBindings():
+    clickTarget = None
+    clickStart = None
+    clickDragged = False
+    highlight = (None, -1)
+
+    def clearHighlight():
+        nonlocal highlight
+        if highlight != (None, -1):
+            highlight = (None, -1)
+            timelines.delete("section_highlight")
+
+    def onMouseClick(event):
+        nonlocal clickTarget, clickStart, clickDragged
+        clickTarget = tracksClickedTarget(event.x, event.y) # keep clickTarget tracked for drags
+        clickStart = (event.x, event.y)
+        clickDragged = False
+        tracksClickScrub(clickTarget, event.x)
+
+    def onMouseDrag(event):
+        nonlocal clickDragged
+        if clickStart and (abs(event.x - clickStart[0]) > 5 or abs(event.y - clickStart[1]) > 5):
+            clickDragged = True
+            clearHighlight()
+        # Mouse drifting vertically keeps target grabbed
+        tracksClickScrub(clickTarget, event.x)
+
+    def onMouseRelease(event):
+        nonlocal clickTarget, clickStart, clickDragged, highlight
+        if clickTarget in ("source", "output") and not clickDragged and clickStart:
+            hitSection = tracksGetSection(clickTarget, clickStart[0], clickStart[1])
+            if hitSection != -1:
+                sectionSelect(hitSection, jumpToSection=False)
+                highlight = (None, -1)
+        clickTarget = None # update clickTarget on release
+        clickStart = None
+        clickDragged = False
+    
+    def onMouseMotion(event):
+        nonlocal highlight
+        if clickTarget: # Prevents cursor flickering
+            return
+        target = tracksClickedTarget(event.x, event.y)
+
+        # Use double arrow for markers, pointing hand for timeline tracks
+        cursor = "sb_h_double_arrow" if target in ("left", "right") else ("hand2" if target else "")
+        timelines.configure(cursor=cursor)
+
+        hitIndex = tracksGetSection(target, event.x, event.y) if target in ("source", "output") else -1
+        newHighlight = (target, hitIndex) if hitIndex != -1 else (None, -1)
+        if newHighlight != highlight:
+            highlight = newHighlight
+            tracksSetHighlight(highlight[0], highlight[1])
+
+    # Bind timelines canvas to mouse events
+    timelines.bind("<Button-1>", onMouseClick)
+    timelines.bind("<B1-Motion>", onMouseDrag)
+    timelines.bind("<ButtonRelease-1>", onMouseRelease)
+    timelines.bind("<Motion>", onMouseMotion)
+
 
 # --------------------------------------------------------------------------
 # SETTINGS
@@ -2341,11 +2775,11 @@ leftSide.grid_columnconfigure(0, weight=1)
 leftSide.grid_rowconfigure(2, weight=1)
 
 # importJSON. Prompts user to import JSON files.
-importJSONButton = customtkinter.CTkButton(master=leftSide, text="Import by File", font = ("Roboto", 13), command=importFileJSON)
+importJSONButton = customtkinter.CTkButton(master=leftSide, text="File Import Chats", font = ("Roboto", 13), command=importFileJSON)
 importJSONButton.grid(row=0, column=0, padx=5, pady=5, sticky="new")
 
 # importURL. Prompts user to enter a URL to download directly from a Twitch VOD link.
-importURLButton = customtkinter.CTkButton(master=leftSide, text=f"Import by URL or Channel" if MEDIA_SEARCH_IMPORTED else "Import by URL", font = ("Roboto", 13), command=importDownloadURL, fg_color="#7a2b2b", hover_color="#5c1e1e")
+importURLButton = customtkinter.CTkButton(master=leftSide, text=f"Download Chats" if MEDIA_SEARCH_IMPORTED else "Import by URL", font = ("Roboto", 13), command=importDownloadURL, fg_color="#7a2b2b", hover_color="#5c1e1e")
 importURLButton.grid(row=1, column=0, padx=5, pady=5, sticky="new")
 
 # Contains list of all the chatlogs
@@ -2385,6 +2819,16 @@ sectionTotalTime = customtkinter.CTkLabel(master = sectionShelfTitle, text=f"Tot
 sectionTotalTime.grid_rowconfigure(1, weight=0)
 sectionTotalTime.grid(row=1, column=0, padx=0, pady=0, sticky="ew")
 
+sectionEmptyLabel = tkinter.Label(
+    sectionShelf._parent_canvas,
+    text="No sections specified.\nExport output is selected source.",
+    bg=sectionShelf._parent_canvas.cget("bg"),
+    fg="#888888",
+    font=("Roboto", 11),
+    justify="center",
+    wraplength=200
+)
+
 #Shifter Buttons. Section shift, delete, and update buttons
 sectionShifterFrame = customtkinter.CTkFrame(master=rightSide)
 sectionShifterFrame.grid(row=3, column=0, padx=10, pady=(2, 10), sticky="ew")
@@ -2402,7 +2846,7 @@ shiftUpdateButton.grid(row=0, column=3, padx=3, pady=5, sticky="ns")
 # Tooltips (differences to account for bugginess on mac)
 tipFollow = False if sys.platform == "darwin" else True
 tipDelay = 0.1 if sys.platform == "darwin" else 0
-tipRadius = 0 if sys.platform == "darwin" else 6
+tipRadius = 0 if sys.platform == "darwin" else 10
 
 toolTips = {shiftUpButton : "Move Section Up",
                    shiftDownButton : "Move Section Down",
@@ -2422,13 +2866,16 @@ for button, tip in toolTips.items():
 # ----------------------------------------------------------------------------------------------
 #subtitle settings
 
+SETTINGS_WIDTH = 272
+SETTINGS_HEIGHT = 220
+
 settingsWindow = customtkinter.CTkToplevel(app)
 settingsWindow.title("Subtitle Settings")
 settingsWindow.withdraw()
 settingsWindow.resizable(False, False)
 settingsWindow.protocol("WM_DELETE_WINDOW", settingsWindow.withdraw)
 
-settingsBox = customtkinter.CTkFrame(master=settingsWindow, width=272, height=172)
+settingsBox = customtkinter.CTkFrame(master=settingsWindow, width=272, height=SETTINGS_HEIGHT)
 settingsBox.pack(fill="both", expand=True, padx=10, pady=10)
 settingsBox.grid_columnconfigure(1, weight=1)
 settingsBox.grid_propagate(False)
@@ -2437,17 +2884,20 @@ settingsButton = customtkinter.CTkButton(master=rightSide, text="Settings", font
 settingsButton.grid(row=1, column=0, padx=5, pady=5, sticky="new")
 
 # independent fixed column frames so control redraws cannot shift labels
-settingsLabels = customtkinter.CTkFrame(master=settingsBox, fg_color="transparent", width=136, height=180)
+
+# COLUMN 1
+settingsLabels = customtkinter.CTkFrame(master=settingsBox, fg_color="transparent", width=SETTINGS_WIDTH/2, height=SETTINGS_HEIGHT)
 settingsLabels.grid(row=0, column=0, padx=(2, 6), pady=6, sticky="ns")
 settingsLabels.grid_propagate(False)
 settingsLabels.grid_columnconfigure(0, weight=1)
 
-settingsControls = customtkinter.CTkFrame(master=settingsBox, fg_color="transparent", width=134, height=180)
+# COLUMN 2
+settingsControls = customtkinter.CTkFrame(master=settingsBox, fg_color="transparent", width=SETTINGS_WIDTH/2, height=SETTINGS_HEIGHT)
 settingsControls.grid(row=0, column=1, padx=(0, 8), pady=6, sticky="ns")
 settingsControls.grid_propagate(False)
 settingsControls.grid_columnconfigure(0, weight=1)
 
-for r in range(5):
+for r in range(6):
     settingsLabels.grid_rowconfigure(r, minsize=34)
     settingsControls.grid_rowconfigure(r, minsize=34)
 
@@ -2468,14 +2918,21 @@ fontSize.grid(row=2, column=0, padx=(0, 8), pady=2, sticky="w")
 
 #duration and opacity options
 customtkinter.CTkLabel(master=settingsLabels, text="Opacity:").grid(row=3, column=0, padx=(8, 4), pady=2, sticky="w")
-opacityOptions = customtkinter.CTkSlider(master=settingsControls, from_=0, to=100, number_of_steps=100, height=14)
+opacityOptions = customtkinter.CTkSlider(
+    master=settingsControls, from_=0, to=100, number_of_steps=100, height=14,
+    command=lambda val: screenRefreshFromSettings())
 opacityOptions.set(100)
 opacityOptions.grid(row=3, column=0, padx=(0, 8), pady=2, sticky="w")
 
-customtkinter.CTkLabel(master=settingsLabels, text="Message Duration:").grid(row=4, column=0, padx=(8, 4), pady=(2, 6), sticky="w")
+customtkinter.CTkLabel(master=settingsLabels, text="Message Lifetime:").grid(row=4, column=0, padx=(8, 4), pady=(2, 6), sticky="w")
 durationOptions = customtkinter.CTkEntry(master=settingsControls, placeholder_text="10", height=24)
 durationOptions.insert(0, "10")
 durationOptions.grid(row=4, column=0, padx=(0, 8), pady=(2, 6), sticky="w")
+
+customtkinter.CTkLabel(master=settingsLabels, text="Max Chat Lines:").grid(row=5, column=0, padx=(8, 4), pady=(2, 6), sticky="w")
+heightOptions = customtkinter.CTkEntry(master=settingsControls, placeholder_text="6", height=24)
+heightOptions.insert(0, "6")
+heightOptions.grid(row=5, column=0, padx=(0, 8), pady=(2, 6), sticky="w")
 
 settingsWindow.resizable(False, False)
 
@@ -2489,7 +2946,7 @@ rangeTitle = customtkinter.CTkLabel(master = rangeBox, text="➜  ➜  ➜     C
 rangeTitle.grid(row=0, column=0, padx=0, pady=(5, 0), sticky="nsew")
 rangeTitle.configure(font = ("Roboto", 15))
 
-rangeSourceTitle = customtkinter.CTkLabel(master = rangeBox, text="No Chatlog Selected")
+rangeSourceTitle = customtkinter.CTkLabel(master = rangeBox, text="No Chat Source Selected")
 rangeSourceTitle.grid(row=1, column=0, padx=1, pady=(5, 1), sticky="ew")
 
 timeEntry = customtkinter.CTkFrame(master=rangeBox)
@@ -2556,6 +3013,10 @@ secSpacer.insert(0, "7")
 spacerCreateButton = customtkinter.CTkButton(master=spacerCreator, width=50, text="Create Spacer", command=lambda: sectionCreate(isEmpty=True))
 spacerCreateButton.grid(row=0, column=6, padx=5, pady=5)
 
+cutoffToggle = customtkinter.CTkSwitch(master=rangeBox, text="End Cutoff")
+cutoffToggle.grid(row=6, padx=15, pady=(0,10), sticky="w")
+CTkToolTip(cutoffToggle, corner_radius=tipRadius, follow=tipFollow, delay=tipDelay, alpha=0.8, x_offset=-50, y_offset=-40, message="Clears subtitles visible on screen\nbefore next section starts.")
+
 # --------------------------------------------------------------------------
 #Middle Section Scroller. The chatlog viewer. Its scrollbar is its own and is NOT connected to any slider as of right now.
 viewerFrame = customtkinter.CTkFrame(master=app)
@@ -2567,20 +3028,18 @@ viewerFrame.grid_propagate(False)
 viewerFrame.grid_columnconfigure(0, weight=1)
 viewerFrame.grid_rowconfigure(1, weight=1)
 
-#editedOnlyButton = customtkinter.CTkButton(master=viewerFrame, text="Show only sections", command=ToggleEditedOnly)
-#editedOnlyButton.grid(row=0, column=0, columnspan=2, padx=5, pady=5, sticky="ew")
-
 viewerModeBar = customtkinter.CTkFrame(master=viewerFrame, fg_color="transparent")
 viewerModeBar.grid(row=0, column=0, columnspan=2, padx=5, pady=0, sticky="ew")
 viewerModeBar.grid_columnconfigure(0, weight=1)
 
-viewerModeButtons = customtkinter.CTkSegmentedButton(master=viewerModeBar, values=["Source Preview", "Output Preview"], command=viewerModeSelect)
-viewerModeButtons.grid(row=0, column=0, padx=(5, 25), pady=5, sticky="ew")
+viewerModeButtons = customtkinter.CTkSegmentedButton(
+    master=viewerModeBar,
+    values=["Source Preview", "Output Preview", "Screen Preview"] if SCREEN_PREVIEW_IMPORTED else ["Source Preview", "Output Preview"],
+    command=viewerModeSelect
+)
+viewerModeButtons.grid(row=0, column=0, padx=5, pady=5, sticky="ew")
 viewerModeButtons.grid_propagate(False)
 viewerModeButtons.set("Source Preview")
-
-viewerSectionsOnlySwitch = customtkinter.CTkSwitch(master=viewerModeBar, text="Sections Only", bg_color="transparent", command=viewerToggleSectionsOnly)
-viewerSectionsOnlySwitch.grid(row=0, column=1, padx=(0, 25), sticky="w")
 
 # Fonts
 viewerTimeFont = tkfont.Font(family="Courier New", size=11) # This never changes: font for the timecodes (and section headers).
@@ -2622,7 +3081,7 @@ if viewerIcon is not None:
     viewerPlaceholder = tkinter.Label(
         viewer,
         image=viewerIcon,
-        text=f"Import something!\n\nPlease?",
+        text=f"Import something!\n\n{f"Try downloading by channel name!" if MEDIA_SEARCH_IMPORTED else f"Please?"}",
         compound="top",
         pady=8,
         fg="#888888",
@@ -2643,6 +3102,13 @@ if viewerIcon is not None:
         message=f"Hey, buddy, try just \"importing\" a username. Yeah. Trust me. No, like, seriously. Where are you going? Come back." if MEDIA_SEARCH_IMPORTED else "What? Did you expect I'd say something profound or helpful? I'm a cat."
     )
 
+# --------------------------------------------------------------------------
+#Screen preview.
+
+screenCanvas = None
+screenFrame = None
+if SCREEN_PREVIEW_IMPORTED:
+    screenFrame = customtkinter.CTkFrame(master=viewerFrame, fg_color="transparent")
 # --------------------------------------------------------------------------
 #Timelines. Where the currently selected JSON's timeline is displayed, and where the total YTT section view is displayed.
 timelines = tkinter.Canvas(
@@ -2706,7 +3172,7 @@ timelinesOutputTitle.place(x=500, y=yttLine - 60, anchor="center")
 # Slider object for the chatlog timeline.
 timelinesChatlogSlider = customtkinter.CTkSlider(
     master=timelines, from_=0, to=100, width=916,
-    fg_color = "#202020",
+    fg_color = "#1D1D1D",
     bg_color="transparent", progress_color="transparent",
     command=lambda val: tracksChatlogDragged())
 timelinesChatlogSlider.place(x=43, y=102), timelinesChatlogSlider.set(0)
@@ -2714,7 +3180,7 @@ timelinesChatlogSlider.place(x=43, y=102), timelinesChatlogSlider.set(0)
 # Slider object for the output timeline.
 timelinesOutputSlider = customtkinter.CTkSlider(
     master=timelines, from_=0, to=100, width=916,
-    fg_color = "#202020",
+    fg_color = "#1D1D1D",
     bg_color="transparent", progress_color="transparent",
     button_color="#2b7a3d", button_hover_color="#1e5c2d",
     command=lambda val: tracksOutputDragged())
@@ -2750,6 +3216,15 @@ viewer.tag_bind("timestamp", "<Button-1>", viewerScrollOnTimestampClick)
 viewer.tag_bind("timestamp", "<Enter>", lambda e: viewer.configure(cursor="hand2"))
 viewer.tag_bind("timestamp", "<Leave>", lambda e: viewer.configure(cursor=""))
 
+if SCREEN_PREVIEW_IMPORTED:
+    fontSize.bind("<KeyRelease>", screenRefreshFromSettings)
+    durationOptions.bind("<KeyRelease>", screenRefreshFromSettings)
+    heightOptions.bind("<KeyRelease>", screenRefreshFromSettings)
+
+# For clickable timeline graphics
+timelines.bind("<Configure>", tracksOnResize)
+tracksBindings()
+
 # --------------------------------------------------------------------------
 # Cleanup
 # Manually delete the tempfiles... Not entirely sure if this is necessary.
@@ -2771,4 +3246,15 @@ app.dnd_bind("<<Drop>>", importFileDrop)
 # --------------------------------------------------------------------------
 if MEDIA_SEARCH_IMPORTED:
     initMediaSearch(app, importDownloadURL, helpSecToString)
+
+if SCREEN_PREVIEW_IMPORTED:
+    initScreenPreview(
+        container=screenFrame,
+        getPlayhead=lambda: outputPlayheadValue,
+        getSections=getSectionsOrSource,
+        isActive=lambda: viewerModeButtons.get() == "Screen Preview",
+        loadMessages=viewerLoadMessages,
+        getSettings=screenReadSettings,
+    )
+
 app.mainloop()  # Called at the end.
